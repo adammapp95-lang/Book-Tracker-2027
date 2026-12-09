@@ -1,28 +1,920 @@
-Main books
-1. The ballad of black Tom by victor lavalle 
-2. The mist by Stephen king
-3. The hellbound heart by Clive barker
-4. What moves the dead by T Kingfisher
-5. I am Legend by Richard Matheson
-6. And then I woke up by Malcolm Delvin
-7. All systems red by Martha Wells
-8. Eldar Race by Adrian Tchaikovsky
-9. Ring Shout by P. djeli Clark
-10. The penelopaid by Margret Atwood
-11. A study in scarlet by Arthur Conan Doyle 
-12. The Drivers seat by Muriel Spark 
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24-Book New Year's Reading Plan</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Fraunces (Editorial Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Fraunces', 'serif'],
+          },
+          colors: {
+            paper: {
+              light: '#FAF7F2',
+              cardLight: '#FFFFFF',
+              borderLight: '#E8E1D5',
+              dark: '#141312',
+              cardDark: '#1E1C1A',
+              borderDark: '#302C29',
+            },
+            accent: {
+              main: '#B45309',      // Warm Amber / Terracotta
+              mainLight: '#FEF3C7',
+              mainDark: '#451A03',
+              stretch: '#0F766E',   // Deep Sage / Teal
+              stretchLight: '#CCFBF1',
+              stretchDark: '#134E4A',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-paper-light dark:bg-paper-dark text-stone-800 dark:text-stone-200 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
 
-Secondary books
+  <!-- Toast Notification Container (Replaces alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-1. The strange case of Dr Jekyll and Mr Hyde by Robert Louis Stevenson
-2. a short stay in Hell by Steven L Peck
-3. Binti by Nnedi Okorafor
-4. Silver in the wood by Emily Tesh
-5. The Time Machine by HG Wells
-6. The Empress of Salt and Fortune by Nghi Vo
-7. The 39 steps by John Buchan
-8. Carmilla by J Sheridan le faun
-9. Anthem by Ayn Rand 
-10. Animal Farm by George Orwell
-11. Nothing but rain by Naomi Salman
-12. The necrophiliac by Gabrielle Wittkop
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div class="bg-white dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark rounded-2xl max-w-md w-full p-6 shadow-2xl transform transition-all">
+      <h3 class="font-serif text-xl font-bold text-stone-900 dark:text-white mb-2">Reset Reading Progress?</h3>
+      <p class="text-sm text-stone-600 dark:text-stone-400 mb-6">
+        This will uncheck all 24 books and reset your page counter back to zero. This action cannot be undone.
+      </p>
+      <div class="flex justify-end gap-3">
+        <button id="cancel-reset-btn" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700 transition">
+          Cancel
+        </button>
+        <button id="confirm-reset-btn" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-red-600 text-white hover:bg-red-700 transition shadow-sm">
+          Yes, Reset All
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header & Dashboard -->
+  <header class="border-b border-paper-borderLight dark:border-paper-borderDark bg-white/80 dark:bg-paper-cardDark/80 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 shadow-xs">
+              <!-- Book Icon -->
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </span>
+            <h1 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-stone-900 dark:text-stone-100">
+              Year of Novellas
+            </h1>
+          </div>
+          <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1">
+            12 Core Reads (100–200p) + 12 Stretch Reads (80–120p) • Auto-saved locally
+          </p>
+        </div>
+
+        <!-- Theme & Utility Actions -->
+        <div class="flex items-center gap-2 self-start sm:self-auto">
+          <button id="export-btn" title="Copy progress summary to clipboard" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-paper-borderLight dark:border-paper-borderDark bg-paper-light dark:bg-stone-800/70 hover:bg-stone-200/70 dark:hover:bg-stone-800 transition">
+            <svg class="w-4 h-4 text-stone-600 dark:text-stone-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>Share Progress</span>
+          </button>
+
+          <button id="open-reset-btn" title="Reset all checkboxes" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-paper-borderLight dark:border-paper-borderDark bg-paper-light dark:bg-stone-800/70 text-stone-600 dark:text-stone-300 hover:text-red-600 dark:hover:text-red-400 hover:border-red-300 dark:hover:border-red-900/60 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span class="hidden md:inline">Reset</span>
+          </button>
+
+          <button id="theme-toggle" aria-label="Toggle dark mode" class="p-2.5 rounded-xl border border-paper-borderLight dark:border-paper-borderDark bg-paper-light dark:bg-stone-800/70 hover:bg-stone-200/70 dark:hover:bg-stone-800 transition">
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="sun-icon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="moon-icon" class="w-4 h-4 block dark:hidden text-stone-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 w-full">
+
+    <!-- Stats Dashboard Grid -->
+    <section aria-label="Reading Progress Overview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      
+      <!-- Overall Progress Card -->
+      <div class="bg-paper-cardLight dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark rounded-2xl p-5 shadow-xs">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">Total Books Read</span>
+          <span id="overall-percent" class="text-xs font-bold px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300">0%</span>
+        </div>
+        <div class="flex items-baseline gap-1.5 mb-3">
+          <span id="overall-count" class="font-serif text-3xl font-bold text-stone-900 dark:text-white">0</span>
+          <span class="text-sm text-stone-500 dark:text-stone-400">/ 24 books</span>
+        </div>
+        <div class="w-full h-2.5 bg-stone-100 dark:bg-stone-800 rounded-full overflow-hidden">
+          <div id="overall-bar" class="h-full bg-stone-800 dark:bg-stone-200 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Main Goal Card -->
+      <div class="bg-paper-cardLight dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark rounded-2xl p-5 shadow-xs">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">Main Resolution</span>
+          <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-100/80 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300">100–200p</span>
+        </div>
+        <div class="flex items-baseline gap-1.5 mb-3">
+          <span id="main-count" class="font-serif text-3xl font-bold text-stone-900 dark:text-white">0</span>
+          <span class="text-sm text-stone-500 dark:text-stone-400">/ 12 main</span>
+        </div>
+        <div class="w-full h-2.5 bg-amber-100/60 dark:bg-amber-950/50 rounded-full overflow-hidden">
+          <div id="main-bar" class="h-full bg-amber-600 dark:bg-amber-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Stretch Goal Card -->
+      <div class="bg-paper-cardLight dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark rounded-2xl p-5 shadow-xs">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">Stretch Goal</span>
+          <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-teal-100/80 dark:bg-teal-950/80 text-teal-800 dark:text-teal-300">80–120p</span>
+        </div>
+        <div class="flex items-baseline gap-1.5 mb-3">
+          <span id="stretch-count" class="font-serif text-3xl font-bold text-stone-900 dark:text-white">0</span>
+          <span class="text-sm text-stone-500 dark:text-stone-400">/ 12 stretch</span>
+        </div>
+        <div class="w-full h-2.5 bg-teal-100/60 dark:bg-teal-950/50 rounded-full overflow-hidden">
+          <div id="stretch-bar" class="h-full bg-teal-600 dark:bg-teal-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Pages Read Card -->
+      <div class="bg-paper-cardLight dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark rounded-2xl p-5 shadow-xs">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">Pages Completed</span>
+          <span id="pages-percent" class="text-xs font-bold px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300">0%</span>
+        </div>
+        <div class="flex items-baseline gap-1.5 mb-3">
+          <span id="pages-count" class="font-serif text-3xl font-bold text-stone-900 dark:text-white">0</span>
+          <span id="total-pages-label" class="text-sm text-stone-500 dark:text-stone-400">/ 3,234 pages</span>
+        </div>
+        <div class="w-full h-2.5 bg-stone-100 dark:bg-stone-800 rounded-full overflow-hidden">
+          <div id="pages-bar" class="h-full bg-indigo-600 dark:bg-indigo-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Filter & Search Controls -->
+    <section aria-label="Filter Books" class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+      <!-- Filter Pills -->
+      <div class="flex flex-wrap items-center gap-2" id="filter-buttons">
+        <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900 shadow-xs">
+          All (24)
+        </button>
+        <button data-filter="unread" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer bg-white dark:bg-paper-cardDark text-stone-600 dark:text-stone-300 border border-paper-borderLight dark:border-paper-borderDark hover:bg-stone-100 dark:hover:bg-stone-800">
+          Unread
+        </button>
+        <button data-filter="completed" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer bg-white dark:bg-paper-cardDark text-stone-600 dark:text-stone-300 border border-paper-borderLight dark:border-paper-borderDark hover:bg-stone-100 dark:hover:bg-stone-800">
+          Completed
+        </button>
+        <button data-filter="main" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer bg-white dark:bg-paper-cardDark text-amber-800 dark:text-amber-300 border border-paper-borderLight dark:border-paper-borderDark hover:bg-amber-50 dark:hover:bg-amber-950/40">
+          Main Only (12)
+        </button>
+        <button data-filter="stretch" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer bg-white dark:bg-paper-cardDark text-teal-800 dark:text-teal-300 border border-paper-borderLight dark:border-paper-borderDark hover:bg-teal-50 dark:hover:bg-teal-950/40">
+          Stretch Only (12)
+        </button>
+      </div>
+
+      <!-- Search Box -->
+      <div class="relative w-full md:w-72">
+        <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input 
+          type="text" 
+          id="search-input" 
+          placeholder="Search title, author, genre..." 
+          class="w-full pl-10 pr-4 py-2 rounded-xl text-sm bg-white dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark text-stone-800 dark:text-stone-200 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition"
+        />
+      </div>
+    </section>
+
+    <!-- Empty Filter State -->
+    <div id="empty-state" class="hidden text-center py-16 px-4 bg-white dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark rounded-2xl">
+      <p class="font-serif text-xl font-semibold text-stone-800 dark:text-stone-200 mb-1">No matching books found</p>
+      <p class="text-sm text-stone-500 dark:text-stone-400 mb-4">Try switching your filter or clearing your search query.</p>
+      <button id="clear-filters-btn" class="px-4 py-2 rounded-xl text-sm font-medium bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 hover:opacity-90 transition">
+        Show All 24 Books
+      </button>
+    </div>
+
+    <!-- Monthly Cards Grid -->
+    <section id="months-grid" aria-label="Monthly Reading Schedule" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+      <!-- Populated dynamically via JavaScript -->
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-paper-borderLight dark:border-paper-borderDark py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500 dark:text-stone-400">
+      <p>Goal: Finish your <strong class="text-amber-700 dark:text-amber-400">Main</strong> pick by the 20th, then sprint your <strong class="text-teal-700 dark:text-teal-400">Stretch</strong> read.</p>
+      <p>Progress is stored automatically in your browser.</p>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Complete 24-Book Reading Plan Dataset
+     * Organized sequentially from January through December
+     */
+    const READING_PLAN = [
+      {
+        month: "January",
+        books: [
+          {
+            id: "jan-main",
+            tier: "Main",
+            title: "A Study in Scarlet",
+            author: "Arthur Conan Doyle",
+            pages: 150,
+            genre: "Victorian Detective Mystery"
+          },
+          {
+            id: "jan-stretch",
+            tier: "Stretch",
+            title: "The Time Machine",
+            author: "H. G. Wells",
+            pages: 104,
+            genre: "Time-Travel Sci-Fi"
+          }
+        ]
+      },
+      {
+        month: "February",
+        books: [
+          {
+            id: "feb-main",
+            tier: "Main",
+            title: "All Systems Red",
+            author: "Martha Wells",
+            pages: 156,
+            genre: "Corporate Space Sci-Fi Mystery"
+          },
+          {
+            id: "feb-stretch",
+            tier: "Stretch",
+            title: "The Strange Case of Dr. Jekyll and Mr. Hyde",
+            author: "Robert Louis Stevenson",
+            pages: 96,
+            genre: "Victorian Gothic Horror"
+          }
+        ]
+      },
+      {
+        month: "March",
+        books: [
+          {
+            id: "mar-main",
+            tier: "Main",
+            title: "The Mist",
+            author: "Stephen King",
+            pages: 176,
+            genre: "Claustrophobic Cosmic Survival Horror"
+          },
+          {
+            id: "mar-stretch",
+            tier: "Stretch",
+            title: "Binti",
+            author: "Nnedi Okorafor",
+            pages: 96,
+            genre: "Africanfuturist Sci-Fi"
+          }
+        ]
+      },
+      {
+        month: "April",
+        books: [
+          {
+            id: "apr-main",
+            tier: "Main",
+            title: "The Penelopiad",
+            author: "Margaret Atwood",
+            pages: 199,
+            genre: "Ancient Mythology / Dark Satire"
+          },
+          {
+            id: "apr-stretch",
+            tier: "Stretch",
+            title: "A Short Stay in Hell",
+            author: "Steven L. Peck",
+            pages: 104,
+            genre: "Existential Horror"
+          }
+        ]
+      },
+      {
+        month: "May",
+        books: [
+          {
+            id: "may-main",
+            tier: "Main",
+            title: "Elder Race",
+            author: "Adrian Tchaikovsky",
+            pages: 199,
+            genre: "Sci-Fi / High Fantasy Mashup"
+          },
+          {
+            id: "may-stretch",
+            tier: "Stretch",
+            title: "The Thirty-Nine Steps",
+            author: "John Buchan",
+            pages: 112,
+            genre: "Espionage Thriller"
+          }
+        ]
+      },
+      {
+        month: "June",
+        books: [
+          {
+            id: "jun-main",
+            tier: "Main",
+            title: "I Am Legend",
+            author: "Richard Matheson",
+            pages: 160,
+            genre: "Post-Apocalyptic Survival"
+          },
+          {
+            id: "jun-stretch",
+            tier: "Stretch",
+            title: "The Empress of Salt and Fortune",
+            author: "Nghi Vo",
+            pages: 120,
+            genre: "Palace-Intrigue High Fantasy"
+          }
+        ]
+      },
+      {
+        month: "July",
+        books: [
+          {
+            id: "jul-main",
+            tier: "Main",
+            title: "Ring Shout",
+            author: "P. Djèlí Clark",
+            pages: 185,
+            genre: "Dark Historical Fantasy"
+          },
+          {
+            id: "jul-stretch",
+            tier: "Stretch",
+            title: "Anthem",
+            author: "Ayn Rand",
+            pages: 105,
+            genre: "Dystopian Sci-Fi"
+          }
+        ]
+      },
+      {
+        month: "August",
+        books: [
+          {
+            id: "aug-main",
+            tier: "Main",
+            title: "The Driver's Seat",
+            author: "Muriel Spark",
+            pages: 128,
+            genre: "Psychological Mystery Thriller"
+          },
+          {
+            id: "aug-stretch",
+            tier: "Stretch",
+            title: "Nothing but the Rain",
+            author: "Naomi Salman",
+            pages: 96,
+            genre: "Post-Apocalyptic Psychological Mystery"
+          }
+        ]
+      },
+      {
+        month: "September",
+        books: [
+          {
+            id: "sep-main",
+            tier: "Main",
+            title: "And Then I Woke Up",
+            author: "Malcolm Devlin",
+            pages: 167,
+            genre: "Psychological Post-Apocalyptic Thriller"
+          },
+          {
+            id: "sep-stretch",
+            tier: "Stretch",
+            title: "Silver in the Wood",
+            author: "Emily Tesh",
+            pages: 112,
+            genre: "Dark Folkloric Fantasy"
+          }
+        ]
+      },
+      {
+        month: "October",
+        books: [
+          {
+            id: "oct-main",
+            tier: "Main",
+            title: "The Ballad of Black Tom",
+            author: "Victor LaValle",
+            pages: 151,
+            genre: "Eldritch / Cosmic Horror"
+          },
+          {
+            id: "oct-stretch",
+            tier: "Stretch",
+            title: "Carmilla",
+            author: "J. Sheridan Le Fanu",
+            pages: 108,
+            genre: "Classic Gothic Vampire Horror"
+          }
+        ]
+      },
+      {
+        month: "November",
+        books: [
+          {
+            id: "nov-main",
+            tier: "Main",
+            title: "What Moves the Dead",
+            author: "T. Kingfisher",
+            pages: 165,
+            genre: "Gothic Ecological Horror"
+          },
+          {
+            id: "nov-stretch",
+            tier: "Stretch",
+            title: "Animal Farm",
+            author: "George Orwell",
+            pages: 112,
+            genre: "Political Dystopian Allegory"
+          }
+        ]
+      },
+      {
+        month: "December",
+        books: [
+          {
+            id: "dec-main",
+            tier: "Main",
+            title: "The Hellbound Heart",
+            author: "Clive Barker",
+            pages: 164,
+            genre: "Visceral Dark Fantasy / Horror"
+          },
+          {
+            id: "dec-stretch",
+            tier: "Stretch",
+            title: "The Necrophiliac",
+            author: "Gabrielle Wittkop",
+            pages: 92,
+            genre: "Transgressive Gothic Fiction"
+          }
+        ]
+      }
+    ];
+
+    // LocalStorage Keys
+    const STORAGE_KEY_COMPLETED = 'novella_tracker_completed_v1';
+    const STORAGE_KEY_THEME = 'novella_tracker_theme_v1';
+
+    // App State
+    let completedIds = new Set();
+    let currentFilter = 'all';
+    let searchQuery = '';
+
+    // DOM References
+    const monthsGrid = document.getElementById('months-grid');
+    const emptyState = document.getElementById('empty-state');
+    const searchInput = document.getElementById('search-input');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    /**
+     * Load saved reading progress and theme from localStorage safely
+     */
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_COMPLETED);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            completedIds = new Set(parsed);
+          }
+        }
+      } catch (err) {
+        console.warn('Could not read saved progress from localStorage:', err);
+      }
+
+      // Theme setup: check saved preference, fallback to system preference
+      try {
+        const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (err) {
+        console.warn('Could not read theme preference:', err);
+      }
+    }
+
+    /**
+     * Persist completed book IDs to localStorage
+     */
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY_COMPLETED, JSON.stringify([...completedIds]));
+      } catch (err) {
+        console.warn('Could not save progress to localStorage:', err);
+      }
+    }
+
+    /**
+     * Show non-intrusive toast message
+     */
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg transform transition-all duration-300 translate-y-2 opacity-0';
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2400);
+    }
+
+    /**
+     * Calculate and update dashboard statistics
+     */
+    function updateStats() {
+      let totalBooks = 0;
+      let completedTotal = 0;
+      let completedMain = 0;
+      let completedStretch = 0;
+      let totalPagesPossible = 0;
+      let pagesCompleted = 0;
+
+      READING_PLAN.forEach(monthObj => {
+        monthObj.books.forEach(book => {
+          totalBooks++;
+          totalPagesPossible += book.pages;
+          const isDone = completedIds.has(book.id);
+          if (isDone) {
+            completedTotal++;
+            pagesCompleted += book.pages;
+            if (book.tier === 'Main') completedMain++;
+            if (book.tier === 'Stretch') completedStretch++;
+          }
+        });
+      });
+
+      const overallPct = Math.round((completedTotal / totalBooks) * 100);
+      const mainPct = Math.round((completedMain / 12) * 100);
+      const stretchPct = Math.round((completedStretch / 12) * 100);
+      const pagesPct = Math.round((pagesCompleted / totalPagesPossible) * 100);
+
+      document.getElementById('overall-count').textContent = completedTotal;
+      document.getElementById('overall-percent').textContent = `${overallPct}%`;
+      document.getElementById('overall-bar').style.width = `${overallPct}%`;
+
+      document.getElementById('main-count').textContent = completedMain;
+      document.getElementById('main-bar').style.width = `${mainPct}%`;
+
+      document.getElementById('stretch-count').textContent = completedStretch;
+      document.getElementById('stretch-bar').style.width = `${stretchPct}%`;
+
+      document.getElementById('pages-count').textContent = pagesCompleted.toLocaleString();
+      document.getElementById('total-pages-label').textContent = `/ ${totalPagesPossible.toLocaleString()} pages`;
+      document.getElementById('pages-percent').textContent = `${pagesPct}%`;
+      document.getElementById('pages-bar').style.width = `${pagesPct}%`;
+    }
+
+    /**
+     * Check if a book matches current filter and search query
+     */
+    function matchesFilters(book, monthName) {
+      const isDone = completedIds.has(book.id);
+
+      if (currentFilter === 'unread' && isDone) return false;
+      if (currentFilter === 'completed' && !isDone) return false;
+      if (currentFilter === 'main' && book.tier !== 'Main') return false;
+      if (currentFilter === 'stretch' && book.tier !== 'Stretch') return false;
+
+      if (searchQuery.trim() !== '') {
+        const q = searchQuery.toLowerCase();
+        const haystack = `${book.title} ${book.author} ${book.genre} ${monthName} ${book.tier}`.toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+
+      return true;
+    }
+
+    /**
+     * Toggle book completion status
+     */
+    function toggleBook(bookId, bookTitle) {
+      if (completedIds.has(bookId)) {
+        completedIds.delete(bookId);
+      } else {
+        completedIds.add(bookId);
+        showToast(`Marked "${bookTitle}" as read!`);
+      }
+      saveProgress();
+      updateStats();
+      renderCards();
+    }
+
+    /**
+     * Render monthly cards and book items
+     */
+    function renderCards() {
+      monthsGrid.innerHTML = '';
+      let visibleMonthsCount = 0;
+
+      READING_PLAN.forEach((monthObj, index) => {
+        const filteredBooks = monthObj.books.filter(b => matchesFilters(b, monthObj.month));
+        if (filteredBooks.length === 0) return;
+
+        visibleMonthsCount++;
+
+        // Calculate month-level stats
+        const monthTotalPages = monthObj.books.reduce((sum, b) => sum + b.pages, 0);
+        const monthCompletedCount = monthObj.books.filter(b => completedIds.has(b.id)).length;
+        const isMonthComplete = monthCompletedCount === monthObj.books.length;
+
+        const card = document.createElement('article');
+        card.className = `bg-paper-cardLight dark:bg-paper-cardDark border rounded-2xl p-5 flex flex-col justify-between transition-all duration-200 shadow-xs ${
+          isMonthComplete
+            ? 'border-emerald-400/70 dark:border-emerald-700/70 ring-1 ring-emerald-400/20'
+            : 'border-paper-borderLight dark:border-paper-borderDark'
+        }`;
+
+        // Month Header
+        const headerHtml = `
+          <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-paper-borderLight dark:border-paper-borderDark">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-500 dark:text-stone-400">
+                ${String(index + 1).padStart(2, '0')}
+              </span>
+              <h2 class="font-serif text-xl font-bold text-stone-900 dark:text-stone-100">
+                ${monthObj.month}
+              </h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-medium text-stone-500 dark:text-stone-400">
+                ${monthTotalPages}p total
+              </span>
+              ${
+                isMonthComplete
+                  ? `<span class="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/90 text-emerald-800 dark:text-emerald-300">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                      2/2
+                    </span>`
+                  : `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">
+                      ${monthCompletedCount}/2
+                    </span>`
+              }
+            </div>
+          </div>
+        `;
+
+        // Books List Container
+        const booksContainer = document.createElement('div');
+        booksContainer.className = 'flex flex-col gap-3.5 flex-1';
+
+        filteredBooks.forEach(book => {
+          const isChecked = completedIds.has(book.id);
+          const isMain = book.tier === 'Main';
+
+          const badgeClasses = isMain
+            ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/90 dark:text-amber-300 border-amber-200 dark:border-amber-800/60'
+            : 'bg-teal-100 text-teal-800 dark:bg-teal-950/90 dark:text-teal-300 border-teal-200 dark:border-teal-800/60';
+
+          const bookEl = document.createElement('label');
+          bookEl.setAttribute('for', `checkbox-${book.id}`);
+          bookEl.className = `group relative flex items-start gap-3.5 p-3.5 rounded-xl border cursor-pointer transition-all duration-150 select-none ${
+            isChecked
+              ? 'bg-stone-50/90 dark:bg-stone-900/50 border-stone-200 dark:border-stone-800 opacity-80'
+              : 'bg-paper-light/60 dark:bg-stone-800/30 border-paper-borderLight dark:border-paper-borderDark hover:border-stone-400 dark:hover:border-stone-600'
+          }`;
+
+          bookEl.innerHTML = `
+            <div class="pt-0.5 shrink-0">
+              <input 
+                type="checkbox" 
+                id="checkbox-${book.id}" 
+                ${isChecked ? 'checked' : ''} 
+                class="sr-only peer"
+              />
+              <div class="w-5 h-5 rounded-md border-2 flex items-center justify-center transition-colors ${
+                isChecked
+                  ? (isMain ? 'bg-amber-600 border-amber-600 text-white' : 'bg-teal-600 border-teal-600 text-white')
+                  : 'border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-900 group-hover:border-stone-500'
+              }">
+                <svg class="w-3.5 h-3.5 ${isChecked ? 'opacity-100' : 'opacity-0'} transition-opacity" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider border ${badgeClasses}">
+                  ${book.tier}
+                </span>
+                <span class="text-xs font-medium text-stone-500 dark:text-stone-400">
+                  ${book.pages} pages
+                </span>
+              </div>
+
+              <h3 class="font-serif text-base font-bold leading-snug transition-colors ${
+                isChecked
+                  ? 'line-through text-stone-400 dark:text-stone-500'
+                  : 'text-stone-900 dark:text-stone-100 group-hover:text-amber-800 dark:group-hover:text-amber-300'
+              }">
+                ${book.title}
+              </h3>
+
+              <p class="text-xs font-medium text-stone-600 dark:text-stone-400 mt-0.5">
+                by ${book.author}
+              </p>
+
+              <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-2 inline-block px-2 py-0.5 rounded-md bg-white/80 dark:bg-stone-800/80 border border-stone-200/70 dark:border-stone-700/70">
+                ${book.genre}
+              </p>
+            </div>
+          `;
+
+          const checkbox = bookEl.querySelector('input[type="checkbox"]');
+          checkbox.addEventListener('change', () => toggleBook(book.id, book.title));
+
+          booksContainer.appendChild(bookEl);
+        });
+
+        card.innerHTML = headerHtml;
+        card.appendChild(booksContainer);
+        monthsGrid.appendChild(card);
+      });
+
+      // Toggle empty state visibility
+      if (visibleMonthsCount === 0) {
+        monthsGrid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+      } else {
+        monthsGrid.classList.remove('hidden');
+        emptyState.classList.add('hidden');
+      }
+    }
+
+    /**
+     * Update filter pill styles and re-render
+     */
+    function setFilter(newFilter) {
+      currentFilter = newFilter;
+      filterButtons.forEach(btn => {
+        const isActive = btn.dataset.filter === newFilter;
+        if (isActive) {
+          btn.className = 'filter-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900 shadow-xs';
+        } else {
+          let extraColor = 'text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800';
+          if (btn.dataset.filter === 'main') extraColor = 'text-amber-800 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40';
+          if (btn.dataset.filter === 'stretch') extraColor = 'text-teal-800 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950/40';
+          btn.className = `filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer bg-white dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark ${extraColor}`;
+        }
+      });
+      renderCards();
+    }
+
+    // Event Listeners: Filter Pills
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => setFilter(btn.dataset.filter));
+    });
+
+    // Event Listener: Search Input
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderCards();
+    });
+
+    // Event Listener: Clear Filters Button
+    document.getElementById('clear-filters-btn').addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      setFilter('all');
+    });
+
+    // Event Listener: Dark/Light Theme Toggle
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
+      } catch (err) {
+        console.warn('Unable to save theme:', err);
+      }
+    });
+
+    // Event Listeners: Custom Reset Modal
+    const resetModal = document.getElementById('reset-modal');
+    document.getElementById('open-reset-btn').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    });
+
+    document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    });
+
+    document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+      completedIds.clear();
+      saveProgress();
+      updateStats();
+      renderCards();
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+      showToast('All reading progress has been reset.');
+    });
+
+    // Event Listener: Copy Summary to Clipboard (using execCommand for iFrame compatibility)
+    document.getElementById('export-btn').addEventListener('click', () => {
+      const totalRead = completedIds.size;
+      let mainRead = 0;
+      let stretchRead = 0;
+      let pagesRead = 0;
+
+      const lines = ["📚 My 24-Book New Year's Reading Plan Progress:"];
+      READING_PLAN.forEach(m => {
+        const mStatus = m.books.map(b => {
+          const done = completedIds.has(b.id);
+          if (done) {
+            pagesRead += b.pages;
+            if (b.tier === 'Main') mainRead++;
+            else stretchRead++;
+          }
+          return `${done ? '✅' : '⬜'} [${b.tier}] ${b.title}`;
+        }).join(' | ');
+        lines.push(`${m.month}: ${mStatus}`);
+      });
+
+      lines.splice(1, 0, `Overall: ${totalRead}/24 books (${mainRead}/12 Main, ${stretchRead}/12 Stretch) • ${pagesRead.toLocaleString()} pages read\n`);
+
+      const textArea = document.createElement('textarea');
+      textArea.value = lines.join('\n');
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Reading summary copied to clipboard!');
+      } catch (err) {
+        showToast('Unable to copy summary.');
+      }
+      document.body.removeChild(textArea);
+    });
+
+    // Initialize Application
+    loadState();
+    updateStats();
+    renderCards();
+  </script>
+</body>
+</html>
